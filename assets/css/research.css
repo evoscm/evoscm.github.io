@@ -40,6 +40,12 @@ main {
   content: "";
 }
 .abstract-text p { color: var(--research-text); }
+.abstract-text a {
+  color: var(--research-accent);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .section-title {
   position: relative;
   padding-top: 36px;
@@ -94,6 +100,8 @@ main {
   color: var(--research-text);
 }
 #analysis { padding-bottom: 104px; }
+#analysis .analysis-text + figure { margin-top: 76px; }
+#figure-7 { max-width: 800px; margin-inline: auto; }
 .results-section {
   position: relative;
   padding-block: 64px 100px;
@@ -176,6 +184,7 @@ tbody th {
   .paper-section#abstract h2 { margin-bottom: 28px; }
   .paper-section#abstract h2::before,
   .citation-section > h2::before { margin-bottom: 20px; }
+  #analysis .analysis-text + figure { margin-top: 54px; }
   .paper-figure { padding: 7px; }
   .paper-figure button { padding: 10px; }
   .paper-figure figcaption { padding: 17px 9px 11px; }

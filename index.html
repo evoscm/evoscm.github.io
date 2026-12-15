@@ -7,8 +7,8 @@
     <meta name="description" content="EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation." />
     <meta property="og:type" content="article" />
     <meta property="og:title" content="EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation" />
-    <meta property="og:description" content="EvoSCM represents scientific beliefs as a population of structural causal model hypotheses that can be tested and revised across experiments." />
-    <meta property="og:image" content="assets/figures/first_image.webp" />
+    <meta property="og:description" content="EvoSCM maintains scientific beliefs as a persistent population of structural causal model hypotheses and evolves them through experimentation." />
+    <meta property="og:image" content="https://evoscm.github.io/assets/figures/method.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="citation_title" content="EvoSCM: Scientific Belief Revision Through Causal Model Evolution and Experimentation" />
     <meta name="citation_author" content="Qing Zhao" />
@@ -21,7 +21,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/hero.css?v=20260928-raster-hero" />
-    <link rel="stylesheet" href="assets/css/research.css?v=20260929-analysis-summary" />
+    <link rel="stylesheet" href="assets/css/research.css?v=20261207-v3" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -98,43 +98,53 @@
       <section class="paper-section page-width narrow" id="abstract">
         <h2>Abstract</h2>
         <div class="abstract-text">
-          <p>Scientific discovery depends on the ability to form hypotheses, test them through experiments, and revise them when evidence disagrees. Existing LLM agents support this process by improving their reasoning or actions, but their scientific beliefs are often scattered across free-form reasoning and difficult to update coherently. This makes it difficult to identify what failed, what should change, and whether revisions remain consistent with prior evidence. We introduce EvoSCM, which represents scientific beliefs as a population of structural causal model (SCM) hypotheses that can be tested and revised across experiments. EvoSCM formulates scientific discovery as a closed loop in which causal hypotheses guide experimentation and experimental outcomes drive causal model evolution. Competing SCM hypotheses make falsifiable predictions and guide discriminative experiments that separate alternative explanations. When observations contradict these predictions, EvoSCM distills discrepancies into correction rules identifying which aspects of the hypotheses fail to explain the evidence. These rules guide revisions to causal dependencies, latent factors, mechanisms, and parameters. Revised hypotheses are validated against accumulated evidence and carried forward to guide subsequent experiments, allowing scientific beliefs to evolve cumulatively. We evaluate EvoSCM across physics, chemistry and materials, and biology. It consistently outperforms baseline agents and existing evolution methods, yielding more accurate explanations and predictions with more effective use of experimental budgets. The evolved SCMs also transfer across base models, suggesting reusable scientific knowledge beyond any single model's reasoning process.</p>
+          <p>Scientific discovery depends on the ability to form hypotheses, test them through experiments, and revise them when evidence disagrees. Existing LLM agents support this process by improving their reasoning or actions, but their scientific beliefs are often scattered across free-form reasoning and difficult to update coherently. This makes it difficult to identify what failed, what should change, and whether revisions remain consistent with prior evidence. We introduce EvoSCM, a framework that maintains scientific beliefs as a persistent population of structural causal model (SCM) hypotheses and evolves them through experimentation. Competing SCM hypotheses make falsifiable predictions and guide discriminative experiments that separate alternative explanations. When observations contradict these predictions, EvoSCM distills discrepancies into correction rules, identifying which aspects of the hypotheses fail to explain the evidence. These rules guide revisions to causal dependencies, latent factors, mechanisms, and parameters. Revised hypotheses are validated against accumulated evidence and carried forward to guide subsequent experiments, allowing scientific beliefs to evolve cumulatively. We evaluate EvoSCM across physics, chemistry and materials, and biology. It consistently outperforms baseline agents and existing evolution methods, yielding more accurate explanations and predictions with more effective use of experimental budgets. The evolved SCMs also transfer across base models, indicating reusable scientific knowledge beyond any single model's reasoning process.</p>
         </div>
       </section>
 
-      <figure class="paper-figure page-width" id="figure-1">
-        <button type="button" data-lightbox="assets/figures/first_image.webp" data-caption="Figure 1">
-          <img src="assets/figures/first_image.webp" alt="Discovery performance and transferability of EvoSCM on DiscoverPhysics" width="1695" height="755" loading="lazy" decoding="async" />
-        </button>
-        <figcaption><strong>Figure 1: Discovery performance and transferability of EvoSCM on DiscoverPhysics.</strong> (a) <em>Faster Convergence &amp; Lower Error:</em> EvoSCM achieves lower prediction error while requiring fewer experimental episodes than the baseline agent. (b) <em>Cross-Model Transferability:</em> evolved SCMs can be transferred directly across different base models.</figcaption>
-      </figure>
-
       <div class="page-width">
+        <figure class="paper-figure" id="figure-1">
+          <button type="button" data-lightbox="assets/figures/first_image.webp" data-caption="Discovery performance and transferability of EvoSCM on DiscoverPhysics">
+            <img src="assets/figures/first_image.webp" alt="Discovery performance and transferability of EvoSCM on DiscoverPhysics" width="1695" height="755" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><strong>Discovery performance and transferability of EvoSCM on DiscoverPhysics.</strong> (a) <em>Faster Convergence &amp; Lower Error:</em> EvoSCM achieves lower prediction error while requiring fewer experimental episodes than the baseline agent. (b) <em>Cross-Model Transferability:</em> evolved SCMs can be transferred directly across different base models.</figcaption>
+        </figure>
         <p class="analysis-text">EvoSCM achieves efficient scientific discovery and evolves reusable scientific knowledge that transfers across base models.</p>
       </div>
 
       <section class="paper-section page-width" id="method">
         <div class="section-title"><h2>EvoSCM: Causal Model Evolution</h2></div>
-        <figure class="paper-figure inset">
-          <button type="button" data-lightbox="assets/figures/method.webp" data-caption="Figure 2">
-            <img src="assets/figures/method.webp" alt="Overview of EvoSCM" width="1900" height="970" loading="lazy" />
+        <figure class="paper-figure" id="figure-3">
+          <button type="button" data-lightbox="assets/figures/method.webp" data-caption="Overview of EvoSCM">
+            <img src="assets/figures/method.webp" alt="EvoSCM alternates between SCM-guided experiments and hypothesis revision using the resulting evidence" width="2520" height="1290" loading="lazy" decoding="async" />
           </button>
-          <figcaption><strong>Figure 2: Overview of EvoSCM.</strong> EvoSCM maintains a population of competing SCM hypotheses and evolves it through a closed discovery loop: (1) <em>Causal Experiment Design:</em> the agent abductively interprets accumulated evidence, selects discriminative interventions, and commits to falsifiable predictions tested through experimentation; (2) <em>SCM Hypothesis Revision:</em> prediction–observation discrepancies are inductively distilled into correction rules that guide targeted revisions to causal structure and mechanisms, while revised hypotheses are deductively validated against accumulated evidence and structural consistency to form the next-round population.</figcaption>
+          <figcaption><strong>Overview of EvoSCM.</strong> EvoSCM maintains a population of competing SCM hypotheses and evolves it through a closed discovery loop: (1) <em>SCM-Guided Experiment</em>: the agent abductively interprets accumulated evidence, selects discriminative interventions, and commits to falsifiable predictions tested through experimentation; (2) <em>SCM Hypothesis Revision</em>: prediction–observation discrepancies are inductively distilled into correction rules that guide targeted revisions to causal structure and mechanisms, while revised hypotheses are deductively validated against accumulated evidence and structural consistency to form the next-round population.</figcaption>
         </figure>
       </section>
 
       <section class="paper-section page-width" id="analysis">
         <div class="section-title"><h2>Analysis</h2></div>
-        <figure class="paper-figure inset">
-          <button type="button" data-lightbox="assets/figures/analysis1.webp" data-caption="Figure 3"><img src="assets/figures/analysis1.webp" alt="Experimentation and belief revision analysis on DiscoverPhysics" width="1437" height="583" loading="lazy" /></button>
-          <figcaption><strong>Figure 3: Experimentation and belief revision analysis on DiscoverPhysics.</strong> (a) <em>Experiment Informativeness:</em> EvoSCM designs experiments with higher information scores. The score peaks early when the hypothesis population is most diverse and declines as competing hypotheses converge, leaving less disagreement to exploit. (b) <em>Scientific Belief Revision:</em> EvoSCM achieves consistently larger posterior entropy reductions, confirming more effective belief revision.</figcaption>
+        <figure class="paper-figure" id="figure-4">
+          <button type="button" data-lightbox="assets/figures/analysis1.webp" data-caption="Experimentation and belief revision analysis on DiscoverPhysics">
+            <img src="assets/figures/analysis1.webp" alt="Experimentation and belief revision analysis on DiscoverPhysics" width="1437" height="583" loading="lazy" />
+          </button>
+          <figcaption><strong>Experimentation and belief revision analysis on DiscoverPhysics.</strong> (a) <em>Experiment Informativeness:</em> EvoSCM designs experiments with higher information scores. The score peaks early when the hypothesis population is most diverse and declines as competing hypotheses converge, leaving less disagreement to exploit. (b) <em>Scientific Belief Revision:</em> EvoSCM achieves consistently larger posterior entropy reductions, confirming more effective belief revision.</figcaption>
         </figure>
         <p class="analysis-text">EvoSCM uses scientific beliefs to guide informative experiments and experimental evidence to revise those beliefs more effectively.</p>
-        <figure class="paper-figure inset figure-spaced">
-          <button type="button" data-lightbox="assets/figures/analysis2.webp" data-caption="Figure 4"><img src="assets/figures/analysis2.webp" alt="SCM hypothesis evolution on the Yukawa world in DiscoverPhysics" width="2070" height="613" loading="lazy" /></button>
-          <figcaption><strong>Figure 4: SCM hypothesis evolution on the Yukawa world in DiscoverPhysics.</strong> EvoSCM progressively recovers the 2D Yukawa ground-truth law through physically meaningful intermediate states, rather than merely fitting parameters along a smooth refinement path. (1) <em>Round 9:</em> the agent starts from an embryonic Coulomb-like hypothesis (<strong>a</strong><sub>t</sub> ∝ 1/r<sub>t</sub>); (2) <em>Round 30:</em> a revision introduces a screening factor S<sub>t</sub> = K<sub>1</sub>(r<sub>t</sub>/λ)/(2πλ), coinciding with the Yukawa screening mechanism, resolving intermediate-range overprediction; (3) <em>Round 59:</em> a further revision introduces a softened distance ρ<sub>t</sub> = √(r<sub>t</sub><sup>2</sup> + ε<sup>2</sup>), coinciding with the finite core model, resolving residual short-range discrepancies.</figcaption>
+        <figure class="paper-figure" id="figure-6">
+          <button type="button" data-lightbox="assets/figures/scm_evolution.webp" data-caption="SCM hypothesis evolution in the Yukawa world">
+            <img src="assets/figures/scm_evolution.webp" alt="Three Yukawa hypotheses showing the addition of screening and a finite core alongside the ground-truth law" width="2520" height="750" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><strong>SCM hypothesis evolution on the Yukawa world in DiscoverPhysics.</strong> EvoSCM progressively recovers the 2D Yukawa ground-truth law through physically meaningful intermediate states, rather than merely fitting parameters along a smooth refinement path. (1) <em>Round 9</em>: the agent starts from an embryonic Coulomb-like hypothesis <strong>a</strong><sub>t</sub> ∝ 1/r<sub>t</sub> (MSE = 1.562 × 10<sup>−2</sup>); (2) <em>Round 30</em>: a revision introduces a screening factor S<sub>t</sub> = K<sub>1</sub>(r<sub>t</sub>/λ)/(2πλ), coinciding with the Yukawa screening mechanism, resolving intermediate-range overprediction (MSE = 1.319 × 10<sup>−4</sup>); (3) <em>Round 59</em>: a further revision introduces a softened distance ρ<sub>t</sub> = √(r<sub>t</sub><sup>2</sup> + ε<sup>2</sup>), coinciding with the finite core model, resolving residual short-range discrepancies (MSE = 1.879 × 10<sup>−15</sup>).</figcaption>
         </figure>
         <p class="analysis-text">EvoSCM evolves scientific hypotheses through physically meaningful intermediate states, rather than merely refining parameters.</p>
+        <figure class="paper-figure" id="figure-7">
+          <button type="button" data-lightbox="assets/figures/yukawa_screening.webp" data-caption="Discovering the Yukawa screening mechanism">
+            <img src="assets/figures/yukawa_screening.webp" alt="Radius interventions reveal a changing decay slope, motivating a screened field and new predictions at unseen radii" width="2060" height="2343" loading="lazy" decoding="async" />
+          </button>
+          <figcaption><strong>Case study: EvoSCM introduces the Yukawa screening mechanism.</strong> Interventions on r<sub>t</sub> show that no competing SCM fits all observations. Abduction infers a latent screened field; induction finds that the rising local slope matches the 2D screened Helmholtz Green function K<sub>1</sub>, therefore revision inserts S<sub>t</sub> and λ. Deduction confirms the revised SCM at unseen radii.</figcaption>
+        </figure>
+        <p class="analysis-text">EvoSCM traces systematic prediction errors to a missing screening mechanism, incorporates it into the SCM, and validates the revised model at unseen radii.</p>
       </section>
 
       <section class="paper-section results-section" id="results">
@@ -147,8 +157,8 @@
           </div>
 
           <div class="result-panel" role="tabpanel" id="panel-physics" aria-labelledby="tab-physics" data-panel="physics">
-            <h3>Physical Law Discovery</h3>
-            <p class="table-caption" id="table-1-caption"><strong>Table 1:</strong> Physical law discovery on DiscoverPhysics. EvoSCM consistently outperforms all baselines in explanation score, prediction error, success rate, and experimental efficiency on both GPT-5.4 and GPT-5.5.</p>
+            <h3>Non-canonical Physical Law Discovery</h3>
+            <p class="table-caption" id="table-1-caption"><strong>Table 1:</strong> Non-canonical physical law discovery on DiscoverPhysics. EvoSCM achieves the best explanation score, normalized trajectory MSE, success rate, and experimental efficiency on both GPT-5.4 and GPT-5.5.</p>
             <div class="table-wrap">
               <table aria-describedby="table-1-caption">
                 <thead><tr><th>Backbone</th><th>Method</th><th>Explanation ↑</th><th>norm MSE ↓</th><th>pass@1 ↑</th><th>pass@2 ↑</th><th>pass@3 ↑</th><th>pass@4 ↑</th><th>pass@5 ↑</th><th>Episodes ↓</th></tr></thead>
@@ -172,12 +182,12 @@
 
           <div class="result-panel" role="tabpanel" id="panel-chemistry" aria-labelledby="tab-chemistry" data-panel="chemistry" hidden>
             <h3>Chemistry &amp; Materials Discovery</h3>
-            <p class="table-caption" id="table-2-caption"><strong>Table 2:</strong> Chemistry &amp; Materials discovery on LLEMA. EvoSCM consistently outperforms all baselines in hit rate (H.R., %) and stability (Stab., %) based on Qwen3.6-35B-A3B.</p>
+            <p class="table-caption" id="table-2-caption"><strong>Table 2:</strong> Chemistry &amp; Materials discovery on LLEMABench. EvoSCM consistently outperforms all baselines in hit rate (H.R., %) and stability (Stab., %) based on Qwen3.6-35B-A3B.</p>
             <div class="table-wrap">
               <table class="chemistry-table" aria-describedby="table-2-caption">
                 <thead><tr><th rowspan="2">Method</th><th colspan="2">Wide-Bandgap<br />Semicond.</th><th colspan="2">SAW/BAW<br />Acoustic Substrates</th><th colspan="2">High-<em>k</em><br />Dielectrics</th><th colspan="2">Solid-State<br />Electrolytes</th><th colspan="2">Piezo Energy<br />Harvesters</th><th colspan="2">Transparent<br />Conductors</th><th colspan="2">Insulating<br />Dielectrics</th></tr><tr><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th></tr></thead>
                 <tbody>
-                  <tr><td>Baseline</td><td>3.33</td><td>0.83</td><td>45.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>5.00</td><td>1.67</td><td>32.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.83</td><td>0.00</td></tr>
+                  <tr><td>LLEMA</td><td>3.33</td><td>0.83</td><td>45.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>5.00</td><td>1.67</td><td>32.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.83</td><td>0.00</td></tr>
                   <tr><td>GEPA</td><td>10.00</td><td>0.00</td><td>38.33</td><td>0.00</td><td>1.67</td><td>0.00</td><td>2.50</td><td>0.00</td><td>35.83</td><td>0.00</td><td>0.00</td><td>0.00</td><td>2.50</td><td>0.00</td></tr>
                   <tr><td>ReasoningBank</td><td>14.17</td><td>6.67</td><td>32.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>13.33</td><td>6.67</td><td>26.67</td><td>0.00</td><td>0.00</td><td>0.00</td><td>3.33</td><td>0.00</td></tr>
                   <tr><td>ModelSMC</td><td>10.83</td><td>5.83</td><td>45.83</td><td>3.33</td><td>0.00</td><td>0.00</td><td>30.00</td><td>0.83</td><td>39.17</td><td>0.00</td><td>0.00</td><td>0.00</td><td>1.67</td><td>0.00</td></tr>
@@ -190,7 +200,7 @@
               <table class="chemistry-table" aria-describedby="table-2-caption">
                 <thead><tr><th rowspan="2">Method</th><th colspan="2">Photovoltaics<br />Absorbers</th><th colspan="2">Hard Coating<br />Materials</th><th colspan="2">Hard, Stiff<br />Ceramics</th><th colspan="2">Aerospace<br />Materials</th><th colspan="2">Acousto-optic<br />Hybrids</th><th colspan="2">Low Density<br />Structures</th><th colspan="2">Perovskite<br />Oxides</th></tr><tr><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th><th>H.R.</th><th>Stab.</th></tr></thead>
                 <tbody>
-                  <tr><td>Baseline</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>44.17</td><td>0.00</td><td>40.00</td><td>0.00</td><td>7.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>1.67</td><td>0.00</td></tr>
+                  <tr><td>LLEMA</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>44.17</td><td>0.00</td><td>40.00</td><td>0.00</td><td>7.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>1.67</td><td>0.00</td></tr>
                   <tr><td>GEPA</td><td>0.00</td><td>0.00</td><td>2.50</td><td>0.00</td><td>41.67</td><td>0.00</td><td>37.50</td><td>0.00</td><td>8.33</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
                   <tr><td>ReasoningBank</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>50.00</td><td>0.00</td><td>42.50</td><td>0.00</td><td>12.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.83</td><td>0.00</td></tr>
                   <tr><td>ModelSMC</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>25.00</td><td>0.00</td><td>28.33</td><td>0.00</td><td>12.50</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>0.00</td></tr>
@@ -203,12 +213,12 @@
 
           <div class="result-panel" role="tabpanel" id="panel-biology" aria-labelledby="tab-biology" data-panel="biology" hidden>
             <h3>Biological Network Inference</h3>
-            <p class="table-caption" id="table-3-caption"><strong>Table 3:</strong> Biological network inference on ActiveSciBench-GRN. EvoSCM consistently outperforms baselines in edge F1 (%), exact graph accuracy (%) and sign accuracy (%) on Qwen3.6-35B-A3B and GPT-5.6-Luna.</p>
+            <p class="table-caption" id="table-3-caption"><strong>Table 3:</strong> Biological network inference on ActiveSciBench-GRN. EvoSCM surpasses all baselines in edge F1 (%), exact graph accuracy (%) and sign accuracy (%) on both Qwen3.6-35B-A3B and GPT-5.6-Luna.</p>
             <div class="table-wrap">
               <table aria-describedby="table-3-caption">
                 <thead><tr><th rowspan="2">Method</th><th colspan="3">Qwen3.6-35B-A3B</th><th colspan="3">GPT-5.6-Luna</th></tr><tr><th>Edge F1 ↑</th><th>Exact Graph Accuracy ↑</th><th>Sign Accuracy ↑</th><th>Edge F1 ↑</th><th>Exact Graph Accuracy ↑</th><th>Sign Accuracy ↑</th></tr></thead>
                 <tbody>
-                  <tr><td>Baseline</td><td>81.71</td><td>28.15</td><td>95.44</td><td>81.49</td><td>18.52</td><td>98.32</td></tr>
+                  <tr><td>LLM-AutoSciLab</td><td>81.71</td><td>28.15</td><td>95.44</td><td>81.49</td><td>18.52</td><td>98.32</td></tr>
                   <tr><td>GEPA</td><td>84.28</td><td>36.30</td><td>98.09</td><td>85.48</td><td>25.19</td><td>98.30</td></tr>
                   <tr><td>ReasoningBank</td><td>84.10</td><td>35.56</td><td>97.05</td><td>86.04</td><td>34.07</td><td>99.15</td></tr>
                   <tr><td>ModelSMC</td><td>76.57</td><td>28.89</td><td>96.74</td><td>82.59</td><td>21.48</td><td>97.29</td></tr>
