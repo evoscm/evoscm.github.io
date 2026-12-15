@@ -101,7 +101,7 @@ main {
 }
 #analysis { padding-bottom: 104px; }
 #analysis .analysis-text + figure { margin-top: 76px; }
-#figure-7 { max-width: 800px; margin-inline: auto; }
+#figure-7 { max-width: 720px; margin-inline: auto; }
 .results-section {
   position: relative;
   padding-block: 64px 100px;
